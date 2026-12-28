@@ -2,6 +2,12 @@
 
 A compact portfolio repo with three projects: an MCP agent, text-to-SQL, and an LLM router. Each project has its own README and shares the Gemini/OpenAI-compatible client in [`common/llm.py`](common/llm.py).
 
+## Projects
+
+- [MCP-powered notes and GitHub agent](mcp-agent/README.md)
+- [Text-to-SQL](text-to-sql/README.md)
+- [LLM router](llm-router/README.md)
+
 ## Setup
 
 Requires Python 3.10 or newer.

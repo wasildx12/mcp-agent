@@ -1,0 +1,15 @@
+{"question":"What chunk size does my RAG note recommend starting with?","expected_tool":"search_notes","expected_answer_contains":"500 tokens"}
+{"question":"How much overlap should I use between chunks?","expected_tool":"search_notes","expected_answer_contains":"50-100 tokens"}
+{"question":"How many passages should retrieval return initially?","expected_tool":"search_notes","expected_answer_contains":"three to five"}
+{"question":"What must stay consistent between document and query embeddings?","expected_tool":"search_notes","expected_answer_contains":"same embedding model"}
+{"question":"Which two retrieval metrics should I track separately?","expected_tool":"search_notes","expected_answer_contains":"Recall@k"}
+{"question":"What should the model do if retrieved context cannot support an answer?","expected_tool":"search_notes","expected_answer_contains":"does not support"}
+{"question":"Why is hybrid search useful?","expected_tool":"search_notes","expected_answer_contains":"BM25"}
+{"question":"How should retrieved passages be treated from a security perspective?","expected_tool":"search_notes","expected_answer_contains":"untrusted data"}
+{"question":"What should every retrieved passage include for traceability?","expected_tool":"search_notes","expected_answer_contains":"source"}
+{"question":"What does my prompt note say about citations?","expected_tool":"search_notes","expected_answer_contains":"source identifiers"}
+{"question":"Read rasbt/LLMs-from-scratch README.md and identify the kind of model built in the repository.","expected_tool":"read_github_file","expected_answer_contains":"GPT-like"}
+{"question":"Read rasbt/LLMs-from-scratch README.md. What is the book's title?","expected_tool":"read_github_file","expected_answer_contains":"Build a Large Language Model (From Scratch)"}
+{"question":"Read rasbt/LLMs-from-scratch README.md and explain how the book teaches model development.","expected_tool":"read_github_file","expected_answer_contains":"from the ground up"}
+{"question":"Read rasbt/LLMs-from-scratch README.md. What does its code include for larger pretrained models?","expected_tool":"read_github_file","expected_answer_contains":"finetuning"}
+{"question":"Read rasbt/LLMs-from-scratch README.md and give its ISBN.","expected_tool":"read_github_file","expected_answer_contains":"9781633437166"}
