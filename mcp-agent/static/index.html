@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <meta name="description" content="A focused MCP agent for searching personal notes and reading public GitHub files.">
+    <title>Fieldnotes — MCP Agent</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Fieldnotes home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M8 7.5h11.5a4.5 4.5 0 0 1 4.5 4.5v13H12a4 4 0 0 1-4-4v-13.5Z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 12h8M12 16h8M12 20h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M24 7.5v4.2a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>fieldnotes</strong><small>PERSONAL KNOWLEDGE</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <a class="nav-link active" href="#conversation" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">✳</span> Agent chat
+          <span class="nav-indicator"></span>
+        </a>
+        <a class="nav-link" href="#connected-tools">
+          <span class="nav-icon nav-icon-grid" aria-hidden="true">▦</span> Connected tools
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="section-heading">
+          <span>YOUR MCP TOOLS</span>
+          <span class="tool-count">02</span>
+        </div>
+        <button class="tool-nav" type="button" data-prompt="Search my notes for the RAG chunk-size recommendation.">
+          <span class="tool-symbol note-symbol" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 3.5h7l3 3v10H5v-13Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 3.5v3h3M7.5 10h5M7.5 12.8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="tool-nav-copy"><strong>search_notes</strong><small>Personal markdown</small></span>
+          <span class="tool-dot" aria-label="Available"></span>
+        </button>
+        <button class="tool-nav" type="button" data-prompt="Summarise the README of rasbt/LLMs-from-scratch.">
+          <span class="tool-symbol github-symbol" aria-hidden="true">⌘</span>
+          <span class="tool-nav-copy"><strong>read_github_file</strong><small>Public repositories</small></span>
+          <span class="tool-dot" aria-label="Available"></span>
+        </button>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <div><strong>Local MCP server</strong><p>Tool calls run locally. Use public or synthetic sample notes.</p></div>
+        </div>
+        <div class="sidebar-footer">
+          <span class="avatar">FN</span>
+          <span><strong>Notes workspace</strong><small>MCP · stdio</small></span>
+          <span class="footer-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-area" id="conversation">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong>Agent chat</strong></div>
+          <div class="topbar-actions">
+            <div class="connection-pill" id="connection-pill"><span class="status-light"></span><span id="connection-label">Checking setup</span></div>
+            <a class="icon-button" href="https://github.com/wasildx12/mcp-agent" target="_blank" rel="noreferrer" aria-label="Open project on GitHub" title="Open project on GitHub">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M11 3h6v6M17 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <section class="chat-column" aria-label="MCP agent conversation">
+            <div class="chat-scroll" id="chat-scroll">
+              <div class="welcome" id="welcome">
+                <div class="eyebrow"><span class="eyebrow-spark">✳</span> YOUR NOTES, WITH CONTEXT</div>
+                <h1>Good ideas are<br><span>worth finding.</span></h1>
+                <p class="welcome-copy">Ask your agent to search your markdown notes or look up a file in a public GitHub repository. It will reach for the right tool when it helps.</p>
+
+                <div class="prompt-label">TRY ASKING</div>
+                <div class="suggestion-grid">
+                  <button class="suggestion-card" type="button" data-prompt="What does my note on RAG say about chunk size?">
+                    <span class="suggestion-icon violet" aria-hidden="true">⌕</span>
+                    <span><strong>Find a note</strong><small>What does my note on RAG say about chunk size?</small></span>
+                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                  </button>
+                  <button class="suggestion-card" type="button" data-prompt="Summarise the README of rasbt/LLMs-from-scratch.">
+                    <span class="suggestion-icon mint" aria-hidden="true">⌘</span>
+                    <span><strong>Read GitHub</strong><small>Summarise rasbt/LLMs-from-scratch</small></span>
+                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+              <div class="conversation" id="conversation-messages" aria-live="polite"></div>
+            </div>
+
+            <div class="composer-wrap">
+              <form class="composer" id="chat-form">
+                <label class="sr-only" for="question">Ask your agent</label>
+                <textarea id="question" name="question" rows="1" maxlength="2000" placeholder="Ask about your notes or a public GitHub file…" required></textarea>
+                <div class="composer-bottom">
+                  <div class="composer-hint"><span class="hint-key">↵</span> to send <span class="hint-divider">·</span> Shift + ↵ for a new line</div>
+                  <div class="composer-controls"><span class="char-count" id="char-count">0 / 2000</span><button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 20 20" fill="none"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                </div>
+              </form>
+              <p class="composer-disclaimer">Uses Gemini through the configured API key. Avoid sending private or company data.</p>
+            </div>
+          </section>
+
+          <aside class="insights-column" id="connected-tools">
+            <div class="side-card agent-card">
+              <div class="card-overline">AGENT OVERVIEW <span class="sparkle">✳</span></div>
+              <h2>One agent.<br>Two useful tools.</h2>
+              <p>Model Context Protocol keeps the tools separate from the client that uses them.</p>
+              <div class="metric-row"><span>Transport</span><strong><span class="mini-dot"></span> stdio</strong></div>
+              <div class="metric-row"><span>Tool calls</span><strong>Read-only</strong></div>
+              <div class="metric-row"><span>Response cap</span><strong>6,000 chars</strong></div>
+            </div>
+
+            <div class="side-card tools-card">
+              <div class="card-heading"><div><div class="card-overline">AVAILABLE TOOLS</div><h3>Connected capabilities</h3></div><span class="small-count">02</span></div>
+              <div class="capability">
+                <span class="capability-icon violet" aria-hidden="true">⌕</span>
+                <span><strong>Search notes</strong><small>Keyword match · Markdown</small></span>
+                <span class="capability-status"></span>
+              </div>
+              <div class="capability">
+                <span class="capability-icon mint" aria-hidden="true">⌘</span>
+                <span><strong>Read GitHub file</strong><small>Public repositories only</small></span>
+                <span class="capability-status"></span>
+              </div>
+            </div>
+
+            <div class="tip-card">
+              <span class="tip-icon" aria-hidden="true">✦</span>
+              <div><strong>Good to know</strong><p>Notes are searched locally, then matching lines are sent to Gemini. Use sample data; GitHub lookup is public-only.</p></div>
+            </div>
+            <div class="version-label">FIELDNOTES <span>·</span> MCP AGENT</div>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

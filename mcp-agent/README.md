@@ -2,6 +2,16 @@
 
 One MCP server, two tools, and two clients: a Python agent using the shared Gemini client and Claude Desktop. The server stays the same for both clients.
 
+## Web interface
+
+Run the local web app from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn web:app --app-dir mcp-agent --reload
+```
+
+Open `http://127.0.0.1:8000`. The responsive UI includes example prompts, chat history, tool-call indicators, and setup status. If the Gemini key is unset, the interface still loads and explains how to configure it; add the key to the root `.env` file and restart the app. The web service is intended for local use.
+
 ## Setup
 
 From the repository root, install the shared dependencies (including `httpx`) and set `GEMINI_API_KEY` in the ignored root `.env` file. The MCP SDK is pinned to `mcp[cli]>=1.27,<2`, which uses `FastMCP`.
@@ -12,6 +22,7 @@ From the repository root, install the shared dependencies (including `httpx`) an
 - `read_github_file` reads a file from a public GitHub repository.
 
 Both tools are read-only. The GitHub tool validates repository and path inputs and returns at most 6,000 characters.
+Note searches run locally, but matching note lines are sent to Gemini as tool output. Use public or synthetic notes only; do not send private or company data.
 
 ## Test with MCP Inspector
 

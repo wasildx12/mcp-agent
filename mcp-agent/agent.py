@@ -1,17 +1,28 @@
 import asyncio
 import json
+import os
 import pathlib
 import sys
 
+from dotenv import load_dotenv
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent))
-from common.llm import BIG, chat
+load_dotenv(HERE.parent / ".env")
 
 
-async def run_agent(question: str) -> tuple[str, list[str]]:
+async def run_agent(
+    question: str,
+    history: list[dict[str, str]] | None = None,
+) -> tuple[str, list[str]]:
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise RuntimeError(
+            "GEMINI_API_KEY is not set. Add it to the repository-root .env file."
+        )
+    from common.llm import BIG, chat
+
     params = StdioServerParameters(
         command=sys.executable,
         args=[str(HERE / "server.py")],
@@ -35,6 +46,7 @@ async def run_agent(question: str) -> tuple[str, list[str]]:
                     "role": "system",
                     "content": "Use the tools when they help. Answer briefly.",
                 },
+                *(history or []),
                 {"role": "user", "content": question},
             ]
             used_tools = []
@@ -72,4 +84,8 @@ async def ask(question: str) -> str:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit('Usage: python agent.py "your question"')
-    print(asyncio.run(ask(sys.argv[1])))
+    try:
+        print(asyncio.run(ask(sys.argv[1])))
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1) from error

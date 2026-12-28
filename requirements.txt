@@ -3,3 +3,5 @@ python-dotenv
 mcp[cli]>=1.27,<2
 sqlglot
 httpx
+fastapi
+uvicorn
