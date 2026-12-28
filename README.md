@@ -16,4 +16,11 @@ Set `GEMINI_API_KEY` in the ignored local `.env` file. Never commit `.env` or us
 
 ## Free-tier usage
 
-Check the current AI Studio rate limits for the models in `common/llm.py` before running experiments. Quotas can vary by model and account. Keep test batches small and add a short delay between API requests.
+For the `Default Gemini Project` (Free tier), AI Studio showed these limits on December 28, 2026:
+
+| Model | Requests per day |
+| --- | ---: |
+| `gemini-3.5-flash-lite` | 500 |
+| `gemini-3.8-flash` | 20 |
+
+Quotas can change, so recheck AI Studio before running experiments. Keep test batches small and add a short delay between API requests.
